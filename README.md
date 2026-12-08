@@ -1,4 +1,4 @@
-# Book Recommender · Group 4
+# Book Recommender · Group X
 
 **Big Data with PySpark · group project · Subject 4**
 
@@ -160,12 +160,53 @@ The notebook has one markdown header per task, with the code, the outputs, the c
 
 ### Task 2 · Select, filter and sort
 
-*The 10 books with the highest Goodreads `average_rating` (at least 100,000 `ratings_count`), and the "Harry Potter" books sorted by publication year.*
+#### The 10 books with the highest Goodreads average_rating (at least 100,000 ratings_count)
+
+| Title | Average rating | Ratings count |
+|---|---:|---:|
+| Harry Potter Boxset (Harry Potter, #1-7) | 4.74 | 190,050 |
+| A Court of Mist and Fury (A Court of Thorns and Roses, #2) | 4.72 | 108,384 |
+| The Way of Kings (The Stormlight Archive, #1) | 4.64 | 144,822 |
+| Harry Potter and the Deathly Hallows (Harry Potter, #7) | 4.61 | 1,746,574 |
+| Calvin and Hobbes | 4.61 | 117,788 |
+| Clockwork Princess (The Infernal Devices, #3) | 4.59 | 162,099 |
+| The Wise Man's Fear (The Kingkiller Chronicle, #2) | 4.57 | 245,686 |
+| The Name of the Wind (The Kingkiller Chronicle, #1) | 4.55 | 400,101 |
+| A Storm of Swords (A Song of Ice and Fire, #3) | 4.54 | 469,022 |
+| The Nightingale | 4.54 | 253,606 |
+
+#### Harry Potter books sorted by publication year
+
+| Title | Publication year |
+|---|---:|
+| Harry Potter and the Sorcerer's Stone (Harry Potter, #1) | 1997 |
+| Harry Potter and the Chamber of Secrets (Harry Potter, #2) | 1998 |
+| Harry Potter Boxset (Harry Potter, #1-7) | 1998 |
+| Harry Potter and the Prisoner of Azkaban (Harry Potter, #3) | 1999 |
+| The Harry Potter Collection 1-4 (Harry Potter, #1-4) | 1999 |
+| Harry Potter and the Goblet of Fire (Harry Potter, #4) | 2000 |
+| The Magical Worlds of Harry Potter: A Treasury of Myths, Legends, and Fascinating Facts | 2001 |
+| Harry Potter Schoolbooks Box Set: Two Classic Books from the Library of Hogwarts School of Witchcraft and Wizardry | 2001 |
+| Harry Potter and the Order of the Phoenix (Harry Potter, #5) | 2003 |
+| Harry Potter and the Chamber of Secrets: Sheet Music for Flute with C.D | 2003 |
+| Harry Potter Boxed Set, Books 1-5 (Harry Potter, #1-5) | 2003 |
+| Harry Potter and the Order of the Phoenix (Harry Potter, #5, Part 1) | 2003 |
+| Harry Potter and Philosophy: If Aristotle Ran Hogwarts | 2004 |
+| Harry Potter and the Half-Blood Prince (Harry Potter, #6) | 2005 |
+| Harry Potter Collection (Harry Potter, #1-6) | 2005 |
+| Harry Potter and the Deathly Hallows (Harry Potter, #7) | 2007 |
+| Harry, a History: The True Story of a Boy Wizard, His Fans, and Life Inside the Harry Potter Phenomenon | 2008 |
+| Harry Potter: Film Wizardry | 2010 |
+| Harry Potter: A Pop-Up Book: Based on the Film Phenomenon | 2010 |
+| The Unofficial Harry Potter Cookbook: From Cauldron Cakes to Knickerbocker Glory--More Than 150 Magical Recipes for Wizards and Non-Wizards Alike (Unofficial Cookbook) | 2010 |
+| Harry Potter Page to Screen: The Complete Filmmaking Journey | 2011 |
+| Harry Potter and the Cursed Child - Parts One and Two (Harry Potter, #8) | 2016 |
 
 | Question | Answer |
 |---|---|
-| Books first published before 1900 | |
-| The 5 oldest books | |
+| Books first published before 1900 | 379 |
+| The 5 oldest books | The Epic of Gilgamesh (-1750), The Iliad/The Odyssey (-762), The Iliad (-750), The I Ching or Book of Changes (-750), The Odyssey (-720) |
+
 
 ### Task 3 · Aggregate with groupBy
 
