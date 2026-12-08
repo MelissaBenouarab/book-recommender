@@ -1,4 +1,4 @@
-# Book Recommender · Group X
+# Book Recommender · Group 4
 
 **Big Data with PySpark · group project · Subject 4**
 
