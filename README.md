@@ -360,7 +360,7 @@ LIMIT 10
 
 | Member | Name | Tasks | Commits | Pull Requests | What I did |
 |---|---|---|---|---|---|
-| A | Mahdi Youcef | 1-3 | | 3 | Loaded and cleaned the data, filtered and sorted books, and performed aggregations using groupBy. |
+| A | Mahdi Youcef | 1-3 | 10 | 3 | Loaded and cleaned the data, filtered and sorted books, and performed aggregations using groupBy. |
 | B | Bourou Mohamed Lamine | 4-5 | 8 | 2 | Performed inner and left anti joins, analysed books and tags, ranked the top 10 authors using Spark SQL, and documented the results. |
 | C | | 6-7 | | | |
 | D | | 8 | | | |
