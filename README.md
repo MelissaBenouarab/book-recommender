@@ -285,7 +285,38 @@ The number and the share of ratings for each star, from 1 to 5.
 
 ### Task 5 · Best authors (Spark SQL)
 
-*Your SQL query, and its result: the 10 authors with the highest average rating (at least 5 books and 10,000 ratings).*
+The 10 authors with the highest average rating, among authors with at least 5 books and at least 10,000 ratings in the dataset.
+
+#### SQL query
+
+```sql
+SELECT b.first_author,
+       COUNT(DISTINCT b.book_id) AS number_of_books,
+       COUNT(*) AS number_of_ratings,
+       AVG(r.rating) AS avg_rating
+FROM books b
+INNER JOIN ratings r ON b.book_id = r.book_id
+GROUP BY b.first_author
+HAVING COUNT(DISTINCT b.book_id) >= 5
+   AND COUNT(*) >= 10000
+ORDER BY avg_rating DESC
+LIMIT 10
+```
+
+#### Results
+
+| First author | Number of books | Number of ratings | Average rating |
+|---|---:|---:|---:|
+| Sarah J. Maas | 13 | 10134 | 4.4002 |
+| J.K. Rowling | 20 | 123781 | 4.3581 |
+| Shel Silverstein | 7 | 21321 | 4.3204 |
+| George R.R. Martin | 19 | 38434 | 4.2684 |
+| Brandon Sanderson | 22 | 19749 | 4.2680 |
+| J.R.R. Tolkien | 9 | 50202 | 4.2474 |
+| J.D. Robb | 41 | 10363 | 4.2254 |
+| Colleen Hoover | 16 | 12001 | 4.2104 |
+| Jim Butcher | 25 | 24005 | 4.2022 |
+| Richelle Mead | 22 | 19736 | 4.1996 |
 
 ### Task 6 · Books and ratings (charts)
 
