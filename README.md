@@ -227,13 +227,61 @@ The number and the share of ratings for each star, from 1 to 5.
 
 ### Task 4 · Join tables
 
-*The 10 most rated books, with their average rating in the dataset and Goodreads' `average_rating`, and the 10 tags used most often.*
+#### The 10 most rated books
+
+| Title | Ratings | Dataset average rating | Goodreads average rating |
+|---|---:|---:|---:|
+| The Hunger Games (The Hunger Games, #1) | 22806 | 4.2797 | 4.34 |
+| Harry Potter and the Sorcerer's Stone (Harry Potter, #1) | 21850 | 4.3514 | 4.44 |
+| To Kill a Mockingbird | 19088 | 4.3294 | 4.25 |
+| Twilight (Twilight, #1) | 16931 | 3.2143 | 3.57 |
+| The Great Gatsby | 16604 | 3.7722 | 3.89 |
+| Catching Fire (The Hunger Games, #2) | 16549 | 4.1334 | 4.30 |
+| Mockingjay (The Hunger Games, #3) | 15953 | 3.8531 | 4.03 |
+| Harry Potter and the Prisoner of Azkaban (Harry Potter, #3) | 15855 | 4.4187 | 4.53 |
+| Harry Potter and the Chamber of Secrets (Harry Potter, #2) | 15657 | 4.2294 | 4.37 |
+| The Hobbit | 15558 | 4.1485 | 4.25 |
+
+#### The 10 most used tags
+
+| Tag name | Total count |
+|---|---:|
+| to-read | 140718761 |
+| currently-reading | 7507958 |
+| favorites | 4503173 |
+| fiction | 3688819 |
+| fantasy | 3548157 |
+| young-adult | 1848306 |
+| classics | 1756920 |
+| books-i-own | 1317235 |
+| romance | 1231926 |
+| owned | 1224279 |
 
 | Question | Answer |
 |---|---|
-| Why can the two averages differ? | |
-| Which of the top tags are not genres? | |
-| Books that no user marked "to read" (`left_anti`) | |
+| Why can the two averages differ? | The dataset average is calculated using only the ratings in ratings.csv, while Goodreads' average rating is based on a different and generally larger set of ratings. Therefore, the two averages can differ. |
+| Which of the top tags are not genres? | to-read, currently-reading, favorites, books-i-own and owned describe reading status, personal preferences or book ownership. Young-adult describes a target audience, while classics is a literary category. |
+| Books that no user marked "to read" (left_anti) | 14 books. |
+
+#### Books never marked "to read"
+
+| Book ID | Title |
+|---:|---|
+| 3151 | Curious George Goes to the Hospital |
+| 3539 | Rudolph the Red-Nosed Reindeer |
+| 3996 | Krew elfów (Saga o Wiedźminie, #3) |
+| 4206 | The Lion King: A little Golden Book |
+| 4439 | Five Little Monkeys Jumping on the Bed |
+| 5130 | Ayat-Ayat Cinta |
+| 5898 | Sleeping Beauty: a Little Golden Book (Disney Princess) |
+| 6262 | Frosty the Snow Man |
+| 7330 | The Little Red Caboose (Little Golden Book) |
+| 7803 | Kindle User's Guide |
+| 8055 | The Frog and Toad Treasury: Frog and Toad are Friends/Frog and Toad Together/Frog and Toad All Year (Frog and Toad #1-3) |
+| 9120 | Pinocchio |
+| 9161 | Ouran High School Host Club, Vol. 3 (Ouran High School Host Club, #3) |
+| 9426 | Maid for the Billionaire (Legacy Collection, #1) | 
+
 
 ### Task 5 · Best authors (Spark SQL)
 
