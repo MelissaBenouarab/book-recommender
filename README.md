@@ -210,11 +210,20 @@ The notebook has one markdown header per task, with the code, the outputs, the c
 
 ### Task 3 · Aggregate with groupBy
 
-*The number and the share of ratings for each star, from 1 to 5.*
+The number and the share of ratings for each star, from 1 to 5.
+
+| Rating | Number of ratings | Share (%) |
+|---:|---:|---:|
+| 1 | 124,195 | 2.08 |
+| 2 | 359,257 | 6.01 |
+| 3 | 1,370,916 | 22.94 |
+| 4 | 2,139,018 | 35.79 |
+| 5 | 1,983,093 | 33.18 |
 
 | Question | Answer |
 |---|---|
-| Ratings per user: smallest / median / largest | |
+| Ratings per user: smallest / median / largest | 19 / 111 / 200 |
+
 
 ### Task 4 · Join tables
 
