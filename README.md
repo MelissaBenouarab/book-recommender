@@ -1,4 +1,4 @@
-# Book Recommender · Group X
+# Book Recommender · Group 4
 
 **Big Data with PySpark · group project · Subject 4**
 
@@ -19,7 +19,7 @@ This README has two parts. **Part 1** tells you how to start: the team, the data
 | Member | Name | Student ID | GitHub username | Tasks |
 |---|---|---|---|---|
 | A |Mahdi Youcef |222233156914 |YCFM | 1-3: loading and cleaning, filtering and sorting, aggregation with `groupBy` |
-| B | | | | 4-5: joins, Spark SQL |
+| B | Bourou Mohamed Lamine|222233150207 |lamine-br422 | 4-5: joins, Spark SQL |
 | C | | | | 6-7: charts, window functions |
 | D | | | | 8:  performance experiment |
 | E | | | | 9 |
@@ -91,9 +91,9 @@ The [Setup section](https://github.com/HaboussiCodes/BigData_course/tree/main/pr
 ## 3. Repository layout
 
 ```text
-book-recommender-group-X/
+book-recommender-group-4/
 ├── README.md                       <- this file, completed as your report
-├── Book_Recommender_GroupX.ipynb   <- Tasks 1-7 and 9 (and 10 for G7)
+├── Book_Recommender_Group4.ipynb   <- Tasks 1-7 and 9 (and 10 for G7)
 ├── output/                         <- charts, logs, screenshots
 ├── data/                           <- the dataset, never committed
 └── .gitignore
@@ -109,11 +109,11 @@ The notebook has one markdown header per task, with the code, the outputs, the c
 
 | Task | What you do | Member | Push by |
 |---|---|---|---|
-| 1 | Load and clean: read the five files, repair `books.csv` (`escape='"'`), add `first_author` | -|- |
-| 2 | Select, filter, sort: the best-rated books, books before 1900, Harry Potter |-| - |
-| 3 | Aggregate: ratings per star, ratings per user, ratings per book | - | - |
-| 4 | Joins: the most rated books, the most used tags, books nobody wants to read (`left_anti`) | - | - |
-| 5 | Spark SQL: the 10 best authors | - | - |
+| 1 | Load and clean: read the five files, repair `books.csv` (`escape='"'`), add `first_author` |A |- |
+| 2 | Select, filter, sort: the best-rated books, books before 1900, Harry Potter |A| - |
+| 3 | Aggregate: ratings per star, ratings per user, ratings per book |A |-|
+| 4 | Joins: the most rated books, the most used tags, books nobody wants to read (`left_anti`) |B | -|
+| 5 | Spark SQL: the 10 best authors | B| -|
 | 6 | Charts: books per decade, ratings per book |-| - |
 | 7 | Window functions: the top 3 books of each genre, each book's share of its author's ratings | - | - |
 | 8 | Performance: `local[1]` against `local[*]`, CSV against Parquet | - | - |
@@ -360,8 +360,8 @@ LIMIT 10
 
 | Member | Name | Tasks | Commits | Pull Requests | What I did |
 |---|---|---|---|---|---|
-| A | | 1-3 | | | |
-| B | | 4-5 | | | |
+| A | Mahdi Youcef | 1-3 | | 3 | Loaded and cleaned the data, filtered and sorted books, and performed aggregations using groupBy. |
+| B | Bourou Mohamed Lamine | 4-5 | 8 | 2 | Performed inner and left anti joins, analysed books and tags, ranked the top 10 authors using Spark SQL, and documented the results. |
 | C | | 6-7 | | | |
 | D | | 8 | | | |
 | E | | 9 | | | |
