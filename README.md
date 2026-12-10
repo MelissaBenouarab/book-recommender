@@ -320,11 +320,18 @@ LIMIT 10
 
 ### Task 6 · Books and ratings (charts)
 
+#### Books per publication decade
+
 ![Books per publication decade](output/books_per_decade.png)
 
-![Ratings per book, log scale](output/ratings_per_book.png)
+#### Ratings per book (log scale)
 
-The first chart shows that most books in the dataset were published in the 2000s and 2010s. Older books are much less represented in the dataset. The second chart shows that most books have a few hundred ratings, while only a small number of books have more than 10,000 ratings. The logarithmic scale makes this uneven distribution easier to visualise.
+![Ratings per book](output/ratings_per_book.png)
+
+#### Analysis
+
+The first chart shows that most books in the dataset were published in the 2000s and 2010s, with 3,121 and 3,067 books respectively. Books published in earlier decades are much less represented. The second chart shows that most books receive a few hundred ratings, while a small number of books receive more than 10,000 ratings. The logarithmic scale makes this uneven distribution easier to visualise.
+
 ### Task 7 · Window functions
 
 #### Top 3 best-rated books per genre
