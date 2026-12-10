@@ -21,8 +21,8 @@ This README has two parts. **Part 1** tells you how to start: the team, the data
 | A |Mahdi Youcef |222233156914 |YCFM | 1-3: loading and cleaning, filtering and sorting, aggregation with `groupBy` |
 | B | Bourou Mohamed Lamine|222233150207 |lamine-br422 | 4-5: joins, Spark SQL |
 | C |Dabouz Younes |222233149207 |younesdabouz | 6-7: charts, window functions |
-| D | | | | 8:  performance experiment |
-| E | | | | 9 |
+| D | Melissa Benouarab |222233149817 | MelissaBenouarab | 8:  performance experiment |
+| E | | | | 9: to-read lists analysis |
 
 Your teacher gives each member one block of tasks. Each member commits the code of their own block, but everyone must understand the whole project: at the oral check, the teacher can ask any member about any task.
 
@@ -116,8 +116,8 @@ The notebook has one markdown header per task, with the code, the outputs, the c
 | 5 | Spark SQL: the 10 best authors | B| -|
 | 6 | Charts: books per decade, ratings per book |C| - |
 | 7 | Window functions: the top 3 books of each genre, each book's share of its author's ratings |C | - |
-| 8 | Performance: `local[1]` against `local[*]`, CSV against Parquet | - | - |
-| 9 |  |  |  |
+| 8 | Performance: `local[1]` against `local[*]`, CSV against Parquet | D | - |
+| 9 |  o-read lists: identify the 10 most wanted books, the 10 books with the highest to-read / ratings ratio (at least 100 ratings), and analyse how the app could use these lists | E | - |
 
 **Points (out 15):** 
 
@@ -387,11 +387,18 @@ Therefore, Harper Lee depends much more on a single book than Suzanne Collins.
 
 | Setting | Run 1 (s) | Run 2 (s) | Run 3 (s) | Average (s) |
 |---|---|---|---|---|
-| `local[1]`, `ratings.csv` | | | | |
-| `local[*]`, `ratings.csv` | | | | |
-| `local[*]`, Parquet copy | | | | |
+| `local[1]`, `ratings.csv` | 10.51 | 9.97 | 9.85 | 10.11 |
+| `local[*]`, `ratings.csv` | 2.86 | 2.46 | 2.17 | 2.49 |
+| `local[*]`, Parquet copy | 1.48 | 0.58 | 0.53 | 0.86 |
 
 *One or two sentences per result: what changed, and why.*
+Performance analysis
+
+Using local[*] instead of local[1] reduced the average execution time from 10.11 seconds to 2.49 seconds. because spark could use multiple CPU coresand that made the execution approximately 4.06 times faster.
+
+Using Parquet instead of CSV reduced the average execution time from 2.49 seconds to 0.86 seconds. Parquet was approximately 2.90 times faster because its columnar storage format is optimized for analytical queries.
+
+The first Parquet run was slower than the following runs, possibly because of JVM warm-up and file-system caching.
 
 ## Task 9· To-read lists
 
@@ -411,5 +418,5 @@ Therefore, Harper Lee depends much more on a single book than Suzanne Collins.
 | A | Mahdi Youcef | 1-3 | 10 | 3 | Loaded and cleaned the data, filtered and sorted books, and performed aggregations using groupBy. |
 | B | Bourou Mohamed Lamine | 4-5 | 8 | 2 | Performed inner and left anti joins, analysed books and tags, ranked the top 10 authors using Spark SQL, and documented the results. |
 | C |Dabouz Younes | 6-7 |7|3|Created publication decade and ratings distribution charts, ranked books by genre using window functions, calculated each book's share of author ratings, and analysed the results. |
-| D | | 8 | | | |
+| D | Melissa Benouarab | 8 | 1 | 1 | Conducted the performance experiment by comparing Task 3 execution times using local[1] and local[*], with CSV and Parquet formats. Ran each configuration three times, calculated the averages, and analysed the results |
 | E | | 9 | | | |
