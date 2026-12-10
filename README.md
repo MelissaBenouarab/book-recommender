@@ -20,7 +20,7 @@ This README has two parts. **Part 1** tells you how to start: the team, the data
 |---|---|---|---|---|
 | A |Mahdi Youcef |222233156914 |YCFM | 1-3: loading and cleaning, filtering and sorting, aggregation with `groupBy` |
 | B | Bourou Mohamed Lamine|222233150207 |lamine-br422 | 4-5: joins, Spark SQL |
-| C | | | | 6-7: charts, window functions |
+| C |Dabouz Younes |222233149207 |younesdabouz | 6-7: charts, window functions |
 | D | | | | 8:  performance experiment |
 | E | | | | 9 |
 
@@ -114,8 +114,8 @@ The notebook has one markdown header per task, with the code, the outputs, the c
 | 3 | Aggregate: ratings per star, ratings per user, ratings per book |A |-|
 | 4 | Joins: the most rated books, the most used tags, books nobody wants to read (`left_anti`) |B | -|
 | 5 | Spark SQL: the 10 best authors | B| -|
-| 6 | Charts: books per decade, ratings per book |-| - |
-| 7 | Window functions: the top 3 books of each genre, each book's share of its author's ratings | - | - |
+| 6 | Charts: books per decade, ratings per book |C| - |
+| 7 | Window functions: the top 3 books of each genre, each book's share of its author's ratings |C | - |
 | 8 | Performance: `local[1]` against `local[*]`, CSV against Parquet | - | - |
 | 9 |  |  |  |
 
@@ -326,11 +326,49 @@ LIMIT 10
 
 The first chart shows that most books in the dataset were published in the 2000s and 2010s. Older books are much less represented in the dataset. The second chart shows that most books have a few hundred ratings, while only a small number of books have more than 10,000 ratings. The logarithmic scale makes this uneven distribution easier to visualise.
 ### Task 7 · Window functions
+#### Top 3 best-rated books per genre
 
-*The 3 best-rated books of each genre (fantasy, romance, mystery, science-fiction, horror), and the share of each book in its author's ratings for Suzanne Collins and Harper Lee.*
+| Genre | Rank | Title | Average rating |
+|---|---:|---|---:|
+| Fantasy | 1 | The Complete Calvin and Hobbes | 4.82 |
+| Fantasy | 2 | Words of Radiance (The Stormlight Archive, #2) | 4.77 |
+| Fantasy | 3 | Harry Potter Boxed Set, Books 1-5 | 4.77 |
+| Horror | 1 | A Game of Thrones: Comic Book, Issue 1 | 4.65 |
+| Horror | 2 | The Absolute Sandman, Volume One | 4.65 |
+| Horror | 3 | The Sandman: King of Dreams | 4.61 |
+| Mystery | 1 | Harry Potter Boxed Set, Books 1-5 | 4.77 |
+| Mystery | 2 | Harry Potter Boxset (Harry Potter, #1-7) | 4.74 |
+| Mystery | 3 | Harry Potter Collection (Harry Potter, #1-6) | 4.73 |
+| Romance | 1 | Words of Radiance (The Stormlight Archive, #2) | 4.77 |
+| Romance | 2 | Mark of the Lion Trilogy | 4.76 |
+| Romance | 3 | Harry Potter Boxset (Harry Potter, #1-7) | 4.74 |
+| Science-fiction | 1 | Words of Radiance (The Stormlight Archive, #2) | 4.77 |
+| Science-fiction | 2 | Harry Potter Boxed Set, Books 1-5 | 4.77 |
+| Science-fiction | 3 | Harry Potter Boxset (Harry Potter, #1-7) | 4.74 |
 
-*Which authors owe most of their ratings to one book?*
+The books are ranked using Goodreads average ratings and user-assigned genre tags.
 
+#### Each book's share of its author's ratings
+
+| Author | Title | Ratings | Total author ratings | Share (%) |
+|---|---|---:|---:|---:|
+| Harper Lee | To Kill a Mockingbird | 19088 | 21321 | 89.53 |
+| Harper Lee | Go Set a Watchman | 2233 | 21321 | 10.47 |
+| Suzanne Collins | The Hunger Games | 22806 | 58698 | 38.85 |
+| Suzanne Collins | Catching Fire | 16549 | 58698 | 28.19 |
+| Suzanne Collins | Mockingjay | 15953 | 58698 | 27.18 |
+| Suzanne Collins | The Hunger Games Trilogy Boxset | 1144 | 58698 | 1.95 |
+| Suzanne Collins | Gregor the Overlander | 776 | 58698 | 1.32 |
+| Suzanne Collins | Gregor and the Curse of the Warmbloods | 405 | 58698 | 0.69 |
+| Suzanne Collins | Gregor and the Prophecy of Bane | 381 | 58698 | 0.65 |
+| Suzanne Collins | Gregor and the Code of Claw | 365 | 58698 | 0.62 |
+| Suzanne Collins | Gregor and the Marks of Secret | 319 | 58698 | 0.54 |
+
+**Which authors owe most of their ratings to one book?**
+
+Harper Lee depends much more on a single book than Suzanne Collins.
+To Kill a Mockingbird represents 89.53% of Harper Lee's ratings in the dataset,
+while The Hunger Games represents 38.85% of Suzanne Collins's ratings.
 ## Phase B: execution and performance (Tasks 8-9)
 
 ### Task 8 · Performance experiment
@@ -362,6 +400,6 @@ The first chart shows that most books in the dataset were published in the 2000s
 |---|---|---|---|---|---|
 | A | Mahdi Youcef | 1-3 | 10 | 3 | Loaded and cleaned the data, filtered and sorted books, and performed aggregations using groupBy. |
 | B | Bourou Mohamed Lamine | 4-5 | 8 | 2 | Performed inner and left anti joins, analysed books and tags, ranked the top 10 authors using Spark SQL, and documented the results. |
-| C | | 6-7 | | | |
+| C |Dabouz Younes | 6-7 |7|3|Created publication decade and ratings distribution charts, ranked books by genre using window functions, calculated each book's share of author ratings, and analysed the results. |
 | D | | 8 | | | |
 | E | | 9 | | | |
