@@ -326,49 +326,52 @@ LIMIT 10
 
 The first chart shows that most books in the dataset were published in the 2000s and 2010s. Older books are much less represented in the dataset. The second chart shows that most books have a few hundred ratings, while only a small number of books have more than 10,000 ratings. The logarithmic scale makes this uneven distribution easier to visualise.
 ### Task 7 · Window functions
+
 #### Top 3 best-rated books per genre
+
+Books are considered part of a genre when their tag count is at least 100. Only books with at least 1,000 Goodreads ratings are included.
 
 | Genre | Rank | Title | Average rating |
 |---|---:|---|---:|
-| Fantasy | 1 | The Complete Calvin and Hobbes | 4.82 |
-| Fantasy | 2 | Words of Radiance (The Stormlight Archive, #2) | 4.77 |
-| Fantasy | 3 | Harry Potter Boxed Set, Books 1-5 | 4.77 |
-| Horror | 1 | A Game of Thrones: Comic Book, Issue 1 | 4.65 |
-| Horror | 2 | The Absolute Sandman, Volume One | 4.65 |
-| Horror | 3 | The Sandman: King of Dreams | 4.61 |
-| Mystery | 1 | Harry Potter Boxed Set, Books 1-5 | 4.77 |
-| Mystery | 2 | Harry Potter Boxset (Harry Potter, #1-7) | 4.74 |
-| Mystery | 3 | Harry Potter Collection (Harry Potter, #1-6) | 4.73 |
-| Romance | 1 | Words of Radiance (The Stormlight Archive, #2) | 4.77 |
-| Romance | 2 | Mark of the Lion Trilogy | 4.76 |
-| Romance | 3 | Harry Potter Boxset (Harry Potter, #1-7) | 4.74 |
-| Science-fiction | 1 | Words of Radiance (The Stormlight Archive, #2) | 4.77 |
-| Science-fiction | 2 | Harry Potter Boxed Set, Books 1-5 | 4.77 |
-| Science-fiction | 3 | Harry Potter Boxset (Harry Potter, #1-7) | 4.74 |
+| Fantasy | 1 | Words of Radiance (The Stormlight Archive, #2) | 4.77 |
+| Fantasy | 2 | Harry Potter Boxed Set, Books 1-5 (Harry Potter, #1-5) | 4.77 |
+| Fantasy | 3 | Harry Potter Boxset (Harry Potter, #1-7) | 4.74 |
+| Horror | 1 | The Kindly Ones (The Sandman #9) | 4.59 |
+| Horror | 2 | Brief Lives (The Sandman #7) | 4.55 |
+| Horror | 3 | The Green Mile, Part 6: Coffey on the Mile | 4.55 |
+| Mystery | 1 | Harry Potter and the Deathly Hallows (Harry Potter, #7) | 4.61 |
+| Mystery | 2 | The Annotated Sherlock Holmes: The Four Novels and the Fifty-Six Short Stories Complete (2 Volume Set) | 4.58 |
+| Mystery | 3 | Skin Game (The Dresden Files, #15) | 4.55 |
+| Romance | 1 | Crooked Kingdom (Six of Crows, #2) | 4.62 |
+| Romance | 2 | Harry Potter and the Deathly Hallows (Harry Potter, #7) | 4.61 |
+| Romance | 3 | Queen of Shadows (Throne of Glass, #4) | 4.60 |
+| Science-fiction | 1 | The Way of Kings (The Stormlight Archive, #1) | 4.64 |
+| Science-fiction | 2 | Clockwork Princess (The Infernal Devices, #3) | 4.59 |
+| Science-fiction | 3 | The Last Question | 4.58 |
 
-The books are ranked using Goodreads average ratings and user-assigned genre tags.
-
-#### Each book's share of its author's ratings
+#### Share of each book in its author's ratings
 
 | Author | Title | Ratings | Total author ratings | Share (%) |
 |---|---|---:|---:|---:|
-| Harper Lee | To Kill a Mockingbird | 19088 | 21321 | 89.53 |
-| Harper Lee | Go Set a Watchman | 2233 | 21321 | 10.47 |
-| Suzanne Collins | The Hunger Games | 22806 | 58698 | 38.85 |
-| Suzanne Collins | Catching Fire | 16549 | 58698 | 28.19 |
-| Suzanne Collins | Mockingjay | 15953 | 58698 | 27.18 |
-| Suzanne Collins | The Hunger Games Trilogy Boxset | 1144 | 58698 | 1.95 |
-| Suzanne Collins | Gregor the Overlander | 776 | 58698 | 1.32 |
-| Suzanne Collins | Gregor and the Curse of the Warmbloods | 405 | 58698 | 0.69 |
-| Suzanne Collins | Gregor and the Prophecy of Bane | 381 | 58698 | 0.65 |
-| Suzanne Collins | Gregor and the Code of Claw | 365 | 58698 | 0.62 |
-| Suzanne Collins | Gregor and the Marks of Secret | 319 | 58698 | 0.54 |
+| Harper Lee | To Kill a Mockingbird | 19,088 | 21,321 | 89.53 |
+| Harper Lee | Go Set a Watchman | 2,233 | 21,321 | 10.47 |
+| Suzanne Collins | The Hunger Games (The Hunger Games, #1) | 22,806 | 58,698 | 38.85 |
+| Suzanne Collins | Catching Fire (The Hunger Games, #2) | 16,549 | 58,698 | 28.19 |
+| Suzanne Collins | Mockingjay (The Hunger Games, #3) | 15,953 | 58,698 | 27.18 |
+| Suzanne Collins | The Hunger Games Trilogy Boxset (The Hunger Games, #1-3) | 1,144 | 58,698 | 1.95 |
+| Suzanne Collins | Gregor the Overlander (Underland Chronicles, #1) | 776 | 58,698 | 1.32 |
+| Suzanne Collins | Gregor and the Curse of the Warmbloods (Underland Chronicles, #3) | 405 | 58,698 | 0.69 |
+| Suzanne Collins | Gregor and the Prophecy of Bane (Underland Chronicles, #2) | 381 | 58,698 | 0.65 |
+| Suzanne Collins | Gregor and the Code of Claw (Underland Chronicles, #5) | 365 | 58,698 | 0.62 |
+| Suzanne Collins | Gregor and the Marks of Secret (Underland Chronicles, #4) | 319 | 58,698 | 0.54 |
 
-**Which authors owe most of their ratings to one book?**
+#### Which authors owe most of their ratings to one book?
 
-Harper Lee depends much more on a single book than Suzanne Collins.
-To Kill a Mockingbird represents 89.53% of Harper Lee's ratings in the dataset,
-while The Hunger Games represents 38.85% of Suzanne Collins's ratings.
+The top three books of each genre were ranked using their Goodreads average ratings. Some books appear in multiple genres because the categories are based on user-assigned tags.
+
+For Harper Lee, To Kill a Mockingbird represents 89.53% of her total ratings in the dataset. For Suzanne Collins, The Hunger Games represents 38.85% of her total ratings, while Catching Fire and Mockingjay also account for significant shares.
+
+Therefore, Harper Lee depends much more on a single book than Suzanne Collins.
 ## Phase B: execution and performance (Tasks 8-9)
 
 ### Task 8 · Performance experiment
