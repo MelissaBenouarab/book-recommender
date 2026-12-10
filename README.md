@@ -320,11 +320,11 @@ LIMIT 10
 
 ### Task 6 · Books and ratings (charts)
 
-![Books per publication decade](output/task6_books_per_decade.png)
-![Ratings per book, log scale](output/task6_ratings_per_book.png)
+![Books per publication decade](output/books_per_decade.png)
 
-*3-5 sentences that explain the two charts.*
+![Ratings per book, log scale](output/ratings_per_book.png)
 
+The first chart shows that most books in the dataset were published in the 2000s and 2010s. Older books are much less represented in the dataset. The second chart shows that most books have a few hundred ratings, while only a small number of books have more than 10,000 ratings. The logarithmic scale makes this uneven distribution easier to visualise.
 ### Task 7 · Window functions
 
 *The 3 best-rated books of each genre (fantasy, romance, mystery, science-fiction, horror), and the share of each book in its author's ratings for Suzanne Collins and Harper Lee.*
