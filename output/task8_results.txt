@@ -1,0 +1,23 @@
+
+Test 1: local[1] + CSV
+Run 1: 11.24 seconds
+Run 2: 8.87 seconds
+Run 3: 8.85 seconds
+Average: 9.65 seconds
+
+Test 2: local[*] + CSV
+Run 1: 2.53 seconds
+Run 2: 1.76 seconds
+Run 3: 1.62 seconds
+Average: 1.97 seconds
+
+Test 3: local[*] + Parquet
+Run 1: 1.56 seconds
+Run 2: 0.51 seconds
+Run 3: 0.47 seconds
+Average: 0.84 seconds
+
+========== FINAL RESULTS ==========
+local[1] + CSV: 9.65 seconds
+local[*] + CSV: 1.97 seconds
+local[*] + Parquet: 0.84 seconds

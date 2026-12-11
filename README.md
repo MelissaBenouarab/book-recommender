@@ -387,16 +387,16 @@ Therefore, Harper Lee depends much more on a single book than Suzanne Collins.
 
 | Setting | Run 1 (s) | Run 2 (s) | Run 3 (s) | Average (s) |
 |---|---|---|---|---|
-| `local[1]`, `ratings.csv` | 11.46 | 8.79 | 8.75 | 9.67 |
-| `local[*]`, `ratings.csv` | 2.38 | 1.71 | 1.63 | 1.91 |
-| `local[*]`, Parquet copy | 1.56 | 0.50 | 0.47 | 0.85 |
+| `local[1]`, `ratings.csv` | 11.24 | 8.87 | 8.85 | 9.65 |
+| `local[*]`, `ratings.csv` | 2.53 | 1.76 | 1.62 | 1.97 |
+| `local[*]`, Parquet copy | 1.56 | 0.51 | 0.47 | 0.84 |
 
 *One or two sentences per result: what changed, and why.*
 Performance analysis
 
-Using local[*] instead of local[1] reduced the average execution time from 9.67 seconds to 1.91 seconds (about 5.06 times faster), because Spark could use multiple CPU cores.
+Using local[*] instead of local[1] reduced the average execution time from 9.65 seconds to 1.97 seconds (about 4.90 times faster), because Spark could use multiple CPU cores.
 
-Using Parquet instead of CSV reduced the average execution time from 1.91 seconds to 0.85 seconds (about 2.25 times faster), because Parquet's columnar storage format is more efficient for analytical queries.
+Using Parquet instead of CSV reduced the average execution time from 1.97 seconds to 0.84 seconds (about 2.35 times faster), because Parquet's columnar storage format is more efficient for analytical queries.
 
 The first Parquet run was slower than the following runs, possibly because of JVM warm-up and file-system caching.
 ## Task 9· To-read lists
@@ -417,5 +417,5 @@ The first Parquet run was slower than the following runs, possibly because of JV
 | A | Mahdi Youcef | 1-3 | 10 | 3 | Loaded and cleaned the data, filtered and sorted books, and performed aggregations using groupBy. |
 | B | Bourou Mohamed Lamine | 4-5 | 8 | 2 | Performed inner and left anti joins, analysed books and tags, ranked the top 10 authors using Spark SQL, and documented the results. |
 | C |Dabouz Younes | 6-7 |7|3|Created publication decade and ratings distribution charts, ranked books by genre using window functions, calculated each book's share of author ratings, and analysed the results. |
-| D | Melissa Benouarab | 8 | 1 | 1 | Conducted the performance experiment by comparing Task 3 execution times using local[1] and local[*], with CSV and Parquet formats. Ran each configuration three times, calculated the averages, and analysed the results |
+| D | Melissa Benouarab | 8 | 3 | 2 | Conducted the performance experiment by comparing Task 3 execution times using local[1] and local[*], with CSV and Parquet formats. Ran each configuration three times, calculated the averages, and analysed the results |
 | E | | 9 | | | |
