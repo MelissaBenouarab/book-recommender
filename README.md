@@ -387,19 +387,18 @@ Therefore, Harper Lee depends much more on a single book than Suzanne Collins.
 
 | Setting | Run 1 (s) | Run 2 (s) | Run 3 (s) | Average (s) |
 |---|---|---|---|---|
-| `local[1]`, `ratings.csv` | 10.51 | 9.97 | 9.85 | 10.11 |
-| `local[*]`, `ratings.csv` | 2.86 | 2.46 | 2.17 | 2.49 |
-| `local[*]`, Parquet copy | 1.48 | 0.58 | 0.53 | 0.86 |
+| `local[1]`, `ratings.csv` | 11.46 | 8.79 | 8.75 | 9.67 |
+| `local[*]`, `ratings.csv` | 2.38 | 1.71 | 1.63 | 1.91 |
+| `local[*]`, Parquet copy | 1.56 | 0.50 | 0.47 | 0.85 |
 
 *One or two sentences per result: what changed, and why.*
 Performance analysis
 
-Using local[*] instead of local[1] reduced the average execution time from 10.11 seconds to 2.49 seconds. because spark could use multiple CPU coresand that made the execution approximately 4.06 times faster.
+Using local[*] instead of local[1] reduced the average execution time from 9.67 seconds to 1.91 seconds (about 5.06 times faster), because Spark could use multiple CPU cores.
 
-Using Parquet instead of CSV reduced the average execution time from 2.49 seconds to 0.86 seconds. Parquet was approximately 2.90 times faster because its columnar storage format is optimized for analytical queries.
+Using Parquet instead of CSV reduced the average execution time from 1.91 seconds to 0.85 seconds (about 2.25 times faster), because Parquet's columnar storage format is more efficient for analytical queries.
 
 The first Parquet run was slower than the following runs, possibly because of JVM warm-up and file-system caching.
-
 ## Task 9· To-read lists
 
 *The 10 most wanted books (marked "to read" by the most users), and the 10 books with the highest ratio of to-read count / number of ratings (at least 100 ratings).*
